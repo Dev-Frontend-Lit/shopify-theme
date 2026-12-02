@@ -1,0 +1,22 @@
+<div class="custom-announcement">
+  {{ section.settings.text }}
+</div>
+
+{% schema %}
+{
+  "name": "Custom Announcement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement Text",
+      "default": "Free Shipping Today"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Announcement"
+    }
+  ]
+}
+{% endschema %}
