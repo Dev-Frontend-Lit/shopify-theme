@@ -346,13 +346,45 @@
             "button_style": "button",
             "button_width": "full"
           }
+        },
+        "promotion_yd8Umg": {
+          "type": "promotion",
+          "settings": {
+            "title": "PRODUCT - 5",
+            "image": "shopify://shop_images/puma-shoes-ignite-sld7hbq8kbzdez2a.jpg",
+            "price": "",
+            "badge": "sale 10%",
+            "badge_color_scheme": "",
+            "coupon": "PUMA40",
+            "button_label": "ADD TO CART",
+            "button_link": "https://testlitdev.myshopify.com/",
+            "button_style": "button",
+            "button_width": "full"
+          }
+        },
+        "promotion_UQhVPE": {
+          "type": "promotion",
+          "settings": {
+            "title": "PRODUCT - 6",
+            "image": "shopify://shop_images/puma-shoes-ignite-sld7hbq8kbzdez2a.jpg",
+            "price": "",
+            "badge": "sale 40%",
+            "badge_color_scheme": "",
+            "coupon": "PUMA40",
+            "button_label": "ADD TO CART",
+            "button_link": "https://testlitdev.myshopify.com/",
+            "button_style": "button",
+            "button_width": "full"
+          }
         }
       },
       "block_order": [
         "promotion_wmMYGY",
         "promotion_ppB3H4",
         "promotion_VNgQe8",
-        "promotion_zGpJBF"
+        "promotion_zGpJBF",
+        "promotion_yd8Umg",
+        "promotion_UQhVPE"
       ],
       "name": "Custom Section",
       "settings": {
