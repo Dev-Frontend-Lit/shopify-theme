@@ -473,12 +473,80 @@
         "padding-block-start": 40,
         "padding-block-end": 40
       }
+    },
+    "dynamic_product_8J4BRU": {
+      "type": "dynamic-product",
+      "blocks": {
+        "promotion_bwGEVj": {
+          "type": "promotion",
+          "settings": {
+            "product": "nike-shoe",
+            "title": "Featured offer",
+            "price": "$29.00",
+            "badge": "New",
+            "badge_color_scheme": "",
+            "coupon": "Use code SAVE10",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all",
+            "button_style": "button",
+            "button_width": "full"
+          }
+        },
+        "promotion_aKjiqL": {
+          "type": "promotion",
+          "settings": {
+            "product": "demo-3",
+            "title": "Limited offer",
+            "price": "$39.00",
+            "badge": "Popular",
+            "badge_color_scheme": "",
+            "coupon": "Use code SAVE15",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all",
+            "button_style": "button",
+            "button_width": "full"
+          }
+        },
+        "promotion_4GdTEq": {
+          "type": "promotion",
+          "settings": {
+            "product": "puma-beast",
+            "title": "Special offer",
+            "price": "$49.00",
+            "badge": "Best value",
+            "badge_color_scheme": "",
+            "coupon": "Use code SAVE20",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all",
+            "button_style": "button",
+            "button_width": "full"
+          }
+        }
+      },
+      "block_order": [
+        "promotion_bwGEVj",
+        "promotion_aKjiqL",
+        "promotion_4GdTEq"
+      ],
+      "name": "Dynamic product",
+      "settings": {
+        "title": "",
+        "title_align": "left",
+        "columns": 3,
+        "gap": 24,
+        "image_ratio": "adapt",
+        "color_scheme": "",
+        "section_width": "page-width",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
     "product_list_fa6P9H",
     "custom_section_2_6mgKJG",
-    "custom_section_rpeQKV"
+    "custom_section_rpeQKV",
+    "dynamic_product_8J4BRU"
   ]
 }
