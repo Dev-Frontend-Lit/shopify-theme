@@ -71,10 +71,15 @@
                   <p class="custom-section__coupon">{{ block.settings.coupon | escape }}</p>
                 {% endif %}
 
-                {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+                {% if block.settings.button_label != blank %}
                   <a
                     class="custom-section__button {{ block.settings.button_style }}{% if block.settings.button_width == 'full' %} custom-section__button--full{% endif %}"
-                    href="{{ block.settings.button_link | escape }}"
+                    {% if block.settings.button_link != blank %}
+                      href="{{ block.settings.button_link | escape }}"
+                    {% else %}
+                      role="link"
+                      aria-disabled="true"
+                    {% endif %}
                   >
                     {{- block.settings.button_label | escape -}}
                   </a>
@@ -317,7 +322,7 @@
         {
           "type": "text",
           "id": "price",
-          "label": "t:settings.price"
+          "label": "Price"
         },
         {
           "type": "text",
@@ -338,7 +343,8 @@
         {
           "type": "text",
           "id": "button_label",
-          "label": "Button label"
+          "label": "Button label",
+          "default": "Shop now"
         },
         {
           "type": "url",
