@@ -1,70 +1,243 @@
-<h2 style="text-align: {{ section.settings.title_align }};">{{ section.settings.title }}</h2>
+{% comment %}
+  Displays a configurable heading followed by a responsive grid of promotion images.
+  @example
+  Add the “Custom section” preset, then add and arrange promotion blocks.
+{% endcomment %}
 
-<div style="display: flex; justify-content: center; gap: 20px;">
-{% for block in section.blocks %}
-{% if block.type == "promotion" %}
-  <div style="display: flex; flex-direction: column; gap: 20px;">
-    <h3 style="text-align:center">{{ block.settings.title }}</h3>
-   {{ block.settings.image | image_url: width: 1000 | image_tag }}
-   </div>
-  {% endif %}
-{% endfor %}
+{% liquid
+  assign image_sizes = '(min-width: 750px) calc((100vw - 80px) / ' | append: section.settings.columns | append: '), 100vw'
+%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="custom-section section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style"
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+    --custom-section-columns: {{ section.settings.columns }};
+    --custom-section-gap: {{ section.settings.gap }}px;
+    --custom-section-title-alignment: {{ section.settings.title_align }};
+  "
+>
+  <div class="custom-section__content">
+    {% if section.settings.title != blank %}
+      <h2 class="custom-section__title">{{ section.settings.title | escape }}</h2>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="custom-section__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'promotion' %}
+            <article class="custom-section__promotion" {{ block.shopify_attributes }}>
+              {% if block.settings.title != blank %}
+                <h3 class="custom-section__promotion-title">{{ block.settings.title | escape }}</h3>
+              {% endif %}
+
+              {% if block.settings.image != blank %}
+                {% liquid
+                  assign image_alt = block.settings.image.alt | default: block.settings.title
+                %}
+                <div class="custom-section__media custom-section__media--{{ section.settings.image_ratio }}">
+                  {{
+                    block.settings.image
+                    | image_url: width: 1600
+                    | image_tag:
+                      widths: '360, 540, 720, 900, 1200, 1600',
+                      sizes: image_sizes,
+                      loading: 'lazy',
+                      class: 'custom-section__image',
+                      alt: image_alt
+                  }}
+                </div>
+              {% endif %}
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
 </div>
 
-{% schema %}
-  {
-    "name": "Custom Section",
-    "tag": "section",
-    "class": "my-wrapper-class",  
-    "settings": [
-      {
-        "type": "text",
-        "id": "title",
-        "label": "Title"
-      },
-      {
-        "type": "select",
-        "id": "title_align",
-        "label": "Title Align",
-        "options": [
-            {
-                "value": "left",
-                "label": "Left"
-            },
-            {
-                "value": "center",
-                "label": "Center"
-            },
-            {
-                "value": "right",
-                "label": "Right"
-            }
-        ],
-        "default": "left"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "promotion",
-        "name": "Promotion",
-        "settings": [
-          {
-            "type": "text",
-            "id": "title",
-            "label": "Title"
-          },
-          {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image"
-        }
-        ]
-      }
-    ],
-    "presets": [
-        {
-            "name": "Custom Section"
-        }
-    ]
+{% stylesheet %}
+  .custom-section__content {
+    display: grid;
+    gap: var(--custom-section-gap);
+    min-width: 0;
   }
+
+  .custom-section__title {
+    margin: 0;
+    text-align: var(--custom-section-title-alignment);
+    overflow-wrap: anywhere;
+  }
+
+  .custom-section__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--custom-section-columns), minmax(0, 1fr));
+    gap: var(--custom-section-gap);
+  }
+
+  .custom-section__promotion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+    min-width: 0;
+  }
+
+  .custom-section__promotion-title {
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .custom-section__media {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .custom-section__media--square {
+    aspect-ratio: 1;
+  }
+
+  .custom-section__media--portrait {
+    aspect-ratio: 4 / 5;
+  }
+
+  .custom-section__media--landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .custom-section__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .custom-section__media:not(.custom-section__media--adapt) .custom-section__image {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media screen and (max-width: 749px) {
+    .custom-section__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.custom_section",
+  "tag": "section",
+  "class": "my-wrapper-class",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title"
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "t:settings.alignment",
+      "options": [
+        { "value": "left", "label": "t:options.left" },
+        { "value": "center", "label": "t:options.center" },
+        { "value": "right", "label": "t:options.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:settings.columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:settings.image_ratio",
+      "options": [
+        { "value": "adapt", "label": "t:options.adapt" },
+        { "value": "square", "label": "t:options.square" },
+        { "value": "portrait", "label": "t:options.portrait" },
+        { "value": "landscape", "label": "t:options.landscape" }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promotion",
+      "name": "t:names.promotion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "t:settings.title" },
+        { "type": "image_picker", "id": "image", "label": "t:settings.image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.custom_section",
+      "category": "t:categories.layout",
+      "blocks": [
+        { "type": "promotion" },
+        { "type": "promotion" },
+        { "type": "promotion" }
+      ]
+    }
+  ]
+}
 {% endschema %}
