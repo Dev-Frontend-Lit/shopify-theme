@@ -1,0 +1,439 @@
+{% comment %}
+  Displays a configurable heading followed by a responsive grid of promotion images.
+  @example
+  Add the "Custom section" preset, then add and arrange promotion blocks.
+{% endcomment %}
+
+{% liquid
+  assign image_sizes = '(min-width: 750px) calc((100vw - 80px) / ' | append: section.settings.columns | append: '), 100vw'
+%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="custom-section section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style"
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+    --custom-section-columns: {{ section.settings.columns }};
+    --custom-section-gap: {{ section.settings.gap }}px;
+    --custom-section-title-alignment: {{ section.settings.title_align }};
+  "
+>
+  <div class="custom-section__content">
+    {% if section.settings.title != blank %}
+      <h2 class="custom-section__title">{{ section.settings.title | escape }}</h2>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="custom-section__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'promotion' %}
+            {% liquid
+              assign promotion_product = block.settings.product
+              assign promotion_title = block.settings.title
+              assign promotion_image = block.settings.image
+              assign promotion_link = block.settings.button_link
+
+              if promotion_product != blank
+                assign promotion_title = promotion_product.title
+                assign promotion_image = promotion_product.featured_image
+                assign promotion_link = promotion_product.url
+              endif
+            %}
+            <article class="custom-section__promotion" {{ block.shopify_attributes }}>
+              {% if promotion_image != blank %}
+                {% liquid
+                  assign image_alt = promotion_image.alt | default: promotion_title
+                %}
+                <div class="custom-section__media custom-section__media--{{ section.settings.image_ratio }}">
+                  {{
+                    promotion_image
+                    | image_url: width: 1600
+                    | image_tag:
+                      widths: '360, 540, 720, 900, 1200, 1600',
+                      sizes: image_sizes,
+                      loading: 'lazy',
+                      class: 'custom-section__image',
+                      alt: image_alt
+                  }}
+
+                  {% if block.settings.badge != blank %}
+                    <span class="custom-section__badge color-{{ block.settings.badge_color_scheme }}">
+                      {{- block.settings.badge | escape -}}
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              <div class="custom-section__promotion-content">
+                {% if promotion_image == blank and block.settings.badge != blank %}
+                  <span class="custom-section__badge custom-section__badge--inline color-{{ block.settings.badge_color_scheme }}">
+                    {{- block.settings.badge | escape -}}
+                  </span>
+                {% endif %}
+
+                {% if promotion_title != blank %}
+                  <h3 class="custom-section__promotion-title">{{ promotion_title | escape }}</h3>
+                {% endif %}
+
+                {% if promotion_product != blank %}
+                  <p class="custom-section__price">{{ promotion_product.price | money }}</p>
+                {% elsif block.settings.price != blank %}
+                  <p class="custom-section__price">{{ block.settings.price | escape }}</p>
+                {% endif %}
+
+                {% if block.settings.coupon != blank %}
+                  <p class="custom-section__coupon">{{ block.settings.coupon | escape }}</p>
+                {% endif %}
+
+                {% if block.settings.button_label != blank %}
+                  <a
+                    class="custom-section__button {{ block.settings.button_style }}{% if block.settings.button_width == 'full' %} custom-section__button--full{% endif %}"
+                    {% if promotion_link != blank %}
+                      href="{{ promotion_link | escape }}"
+                    {% else %}
+                      role="link"
+                      aria-disabled="true"
+                    {% endif %}
+                  >
+                    {{- block.settings.button_label | escape -}}
+                  </a>
+                {% endif %}
+              </div>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .custom-section__content {
+    display: grid;
+    gap: var(--custom-section-gap);
+    min-width: 0;
+  }
+
+  .custom-section__title {
+    margin: 0;
+    text-align: var(--custom-section-title-alignment);
+    overflow-wrap: anywhere;
+  }
+
+  .custom-section__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--custom-section-columns), minmax(0, 1fr));
+    gap: var(--custom-section-gap);
+  }
+
+  .custom-section__promotion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+    min-width: 0;
+  }
+
+  .custom-section__promotion-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap-sm);
+    min-width: 0;
+    text-align: center;
+  }
+
+  .custom-section__promotion-title {
+    margin: 0;
+    font-size: var(--font-size--md);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .custom-section__price,
+  .custom-section__coupon {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .custom-section__price {
+    color: var(--color-foreground-heading);
+    font-weight: 600;
+  }
+
+  .custom-section__coupon {
+    padding-block: var(--padding-2xs);
+    padding-inline: var(--padding-sm);
+    border: 1px dashed rgb(var(--color-foreground-rgb) / var(--opacity-40));
+    border-radius: var(--style-border-radius-inputs);
+  }
+
+  .custom-section__media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .custom-section__badge {
+    position: absolute;
+    inset-block-start: var(--padding-sm);
+    inset-inline-start: var(--padding-sm);
+    z-index: 1;
+    max-width: calc(100% - (2 * var(--padding-sm)));
+    padding-block: var(--padding-2xs);
+    padding-inline: var(--padding-sm);
+    border-radius: var(--style-border-radius-buttons-primary);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: var(--font-size--xs);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .custom-section__badge--inline {
+    position: static;
+    align-self: center;
+  }
+
+  .custom-section__media--square {
+    aspect-ratio: 1;
+  }
+
+  .custom-section__media--portrait {
+    aspect-ratio: 4 / 5;
+  }
+
+  .custom-section__media--landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .custom-section__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .custom-section__media:not(.custom-section__media--adapt) .custom-section__image {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .custom-section__button {
+    margin-block-start: var(--gap-xs);
+  }
+
+  .custom-section__button--full {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .custom-section__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.custom_section",
+  "tag": "section",
+  "class": "my-wrapper-class",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title"
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "t:settings.alignment",
+      "options": [
+        { "value": "left", "label": "t:options.left" },
+        { "value": "center", "label": "t:options.center" },
+        { "value": "right", "label": "t:options.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:settings.columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:settings.image_ratio",
+      "options": [
+        { "value": "adapt", "label": "t:options.adapt" },
+        { "value": "square", "label": "t:options.square" },
+        { "value": "portrait", "label": "t:options.portrait" },
+        { "value": "landscape", "label": "t:options.landscape" }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promotion",
+      "name": "Promotion",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        { "type": "text", "id": "title", "label": "t:settings.title" },
+        { "type": "image_picker", "id": "image", "label": "t:settings.image" },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge text"
+        },
+        {
+          "type": "color_scheme",
+          "id": "badge_color_scheme",
+          "label": "Badge color scheme",
+          "default": "scheme-2"
+        },
+        {
+          "type": "text",
+          "id": "coupon",
+          "label": "Coupon text"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            { "value": "button", "label": "t:options.primary" },
+            { "value": "button-secondary", "label": "t:options.secondary" }
+          ],
+          "default": "button"
+        },
+        {
+          "type": "select",
+          "id": "button_width",
+          "label": "Button width",
+          "options": [
+            { "value": "fit", "label": "t:options.fit_content" },
+            { "value": "full", "label": "t:options.full" }
+          ],
+          "default": "fit"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.custom_section",
+      "category": "t:categories.layout",
+      "blocks": [
+        {
+          "type": "promotion",
+          "settings": {
+            "title": "Featured offer",
+            "price": "$29.00",
+            "badge": "New",
+            "coupon": "Use code SAVE10",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        {
+          "type": "promotion",
+          "settings": {
+            "title": "Limited offer",
+            "price": "$39.00",
+            "badge": "Popular",
+            "coupon": "Use code SAVE15",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        {
+          "type": "promotion",
+          "settings": {
+            "title": "Special offer",
+            "price": "$49.00",
+            "badge": "Best value",
+            "coupon": "Use code SAVE20",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
