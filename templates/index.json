@@ -292,7 +292,7 @@
           "settings": {
             "title": "PRODUCT - 1",
             "image": "shopify://shop_images/ultra-1-min.jpg",
-            "price": "",
+            "price": "200$",
             "badge": "sale 10%",
             "badge_color_scheme": "",
             "coupon": "PUMA",
@@ -307,7 +307,7 @@
           "settings": {
             "title": "PRODUCT - 2",
             "image": "shopify://shop_images/puma-shoes-ignite-sld7hbq8kbzdez2a.jpg",
-            "price": "",
+            "price": "100$",
             "badge": "sale 20%",
             "badge_color_scheme": "",
             "coupon": "PUMA10",
@@ -322,7 +322,7 @@
           "settings": {
             "title": "PRODUCT - 3",
             "image": "shopify://shop_images/ultra-1-min.jpg",
-            "price": "",
+            "price": "200$",
             "badge": "sale 10%",
             "badge_color_scheme": "",
             "coupon": "PUMA20",
@@ -337,7 +337,7 @@
           "settings": {
             "title": "PRODUCT - 4",
             "image": "shopify://shop_images/puma-shoes-ignite-sld7hbq8kbzdez2a.jpg",
-            "price": "",
+            "price": "20$",
             "badge": "sale 40%",
             "badge_color_scheme": "",
             "coupon": "PUMA40",
@@ -352,7 +352,7 @@
           "settings": {
             "title": "PRODUCT - 5",
             "image": "shopify://shop_images/puma-shoes-ignite-sld7hbq8kbzdez2a.jpg",
-            "price": "",
+            "price": "50$",
             "badge": "sale 10%",
             "badge_color_scheme": "",
             "coupon": "PUMA40",
@@ -367,7 +367,7 @@
           "settings": {
             "title": "PRODUCT - 6",
             "image": "shopify://shop_images/puma-shoes-ignite-sld7hbq8kbzdez2a.jpg",
-            "price": "",
+            "price": "80$",
             "badge": "sale 40%",
             "badge_color_scheme": "",
             "coupon": "PUMA40",
