@@ -297,9 +297,9 @@
             "badge_color_scheme": "",
             "coupon": "PUMA",
             "button_label": "ADD TO CART",
-            "button_link": "",
+            "button_link": "https://testlitdev.myshopify.com/",
             "button_style": "button",
-            "button_width": "fit"
+            "button_width": "full"
           }
         },
         "promotion_ppB3H4": {
@@ -312,9 +312,9 @@
             "badge_color_scheme": "",
             "coupon": "PUMA10",
             "button_label": "ADD TO CART",
-            "button_link": "",
-            "button_style": "button",
-            "button_width": "fit"
+            "button_link": "https://testlitdev.myshopify.com/",
+            "button_style": "button-secondary",
+            "button_width": "full"
           }
         },
         "promotion_VNgQe8": {
@@ -327,9 +327,9 @@
             "badge_color_scheme": "",
             "coupon": "PUMA20",
             "button_label": "ADD TO CART",
-            "button_link": "",
+            "button_link": "https://testlitdev.myshopify.com/",
             "button_style": "button",
-            "button_width": "fit"
+            "button_width": "full"
           }
         },
         "promotion_zGpJBF": {
@@ -342,9 +342,9 @@
             "badge_color_scheme": "",
             "coupon": "PUMA40",
             "button_label": "ADD TO CART",
-            "button_link": "",
+            "button_link": "https://testlitdev.myshopify.com/",
             "button_style": "button",
-            "button_width": "fit"
+            "button_width": "full"
           }
         }
       },
