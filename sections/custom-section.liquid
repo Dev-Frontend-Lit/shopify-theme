@@ -27,7 +27,10 @@
       <div class="custom-section__grid">
         {% for block in section.blocks %}
           {% if block.type == 'promotion' %}
-            <article class="custom-section__promotion" {{ block.shopify_attributes }}>
+            <article
+              class="custom-section__promotion{% if block.settings.image == blank %} custom-section__promotion--no-media{% endif %}"
+              {{ block.shopify_attributes }}
+            >
               {% if block.settings.image != blank %}
                 {% liquid
                   assign image_alt = block.settings.image.alt | default: block.settings.title
@@ -59,14 +62,14 @@
                   </span>
                 {% endif %}
                 <div class="card-content">
-                {% if block.settings.title != blank %}
-                  <h3 class="custom-section__promotion-title">{{ block.settings.title | escape }}</h3>
-                {% endif %}
+                  {% if block.settings.title != blank %}
+                    <h3 class="custom-section__promotion-title">{{ block.settings.title | escape }}</h3>
+                  {% endif %}
 
-                {% if block.settings.price != blank %}
-                  <p class="custom-section__price">{{ block.settings.price | escape }}</p>
-                {% endif %}
-              </div>
+                  {% if block.settings.price != blank %}
+                    <p class="custom-section__price">{{ block.settings.price | escape }}</p>
+                  {% endif %}
+                </div>
                 {% if block.settings.coupon != blank %}
                   <p class="custom-section__coupon">{{ block.settings.coupon | escape }}</p>
                 {% endif %}
@@ -113,10 +116,43 @@
   }
 
   .custom-section__promotion {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--gap-md);
     min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    border-radius: var(--style-border-radius-lg);
+    background: var(--color-background);
+    box-shadow: 0 2px 10px rgb(var(--color-shadow-rgb) / var(--opacity-10));
+    transition:
+      transform var(--hover-transition-duration) var(--hover-transition-timing),
+      border-color var(--hover-transition-duration) var(--hover-transition-timing),
+      box-shadow var(--hover-transition-duration) var(--hover-transition-timing);
+  }
+
+  .custom-section__promotion::after {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 2;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-foreground),
+      transparent
+    );
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition:
+      opacity var(--hover-transition-duration) var(--hover-transition-timing),
+      transform var(--surface-transition-duration) var(--surface-transition-timing);
   }
 
   .custom-section__promotion-content {
@@ -124,10 +160,18 @@
     flex-direction: column;
     gap: var(--gap-sm);
     min-width: 0;
+    height: 100%;
+    padding-block: 0 var(--padding-lg);
+    padding-inline: var(--padding-lg);
     text-align: center;
   }
 
+  .custom-section__promotion--no-media .custom-section__promotion-content {
+    padding-block-start: var(--padding-lg);
+  }
+
   .custom-section__promotion-title {
+    min-width: 0;
     margin: 0;
     font-size: var(--font-size--md);
     text-align: center;
@@ -141,6 +185,7 @@
   }
 
   .custom-section__price {
+    flex-shrink: 0;
     color: var(--color-foreground-heading);
     font-weight: 600;
   }
@@ -156,14 +201,20 @@
     position: relative;
     width: 100%;
     overflow: hidden;
+    border-start-start-radius: calc(var(--style-border-radius-lg) - 1px);
+    border-start-end-radius: calc(var(--style-border-radius-lg) - 1px);
+    background: rgb(var(--color-foreground-rgb) / var(--opacity-5));
   }
-  .card-content{
+
+  .card-content {
     display: flex;
-    justify-content:space-between;
-    gap: 20px;
     align-items: center;
     flex-direction: row;
+    justify-content: space-between;
+    gap: var(--gap-md);
+    min-width: 0;
   }
+
   .custom-section__badge {
     position: absolute;
     inset-block-start: var(--padding-sm);
@@ -202,6 +253,7 @@
     display: block;
     width: 100%;
     height: auto;
+    transition: transform var(--surface-transition-duration) var(--surface-transition-timing);
   }
 
   .custom-section__media:not(.custom-section__media--adapt) .custom-section__image {
@@ -215,6 +267,35 @@
 
   .custom-section__button--full {
     width: 100%;
+  }
+
+  @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .custom-section__promotion:hover,
+    .custom-section__promotion:focus-within {
+      border-color: rgb(var(--color-foreground-rgb) / var(--opacity-30));
+      box-shadow: 0 14px 30px rgb(var(--color-shadow-rgb) / var(--opacity-20));
+      transform: translateY(calc(-1 * var(--hover-lift-amount)));
+    }
+
+    .custom-section__promotion:hover::after,
+    .custom-section__promotion:focus-within::after {
+      opacity: var(--opacity-70);
+      transform: scaleX(1);
+    }
+
+    .custom-section__promotion:hover .custom-section__image,
+    .custom-section__promotion:focus-within .custom-section__image {
+      transform: scale(var(--hover-scale-amount));
+    }
+
+    .custom-section__promotion:hover .custom-section__badge,
+    .custom-section__promotion:focus-within .custom-section__badge {
+      transform: rotate(-2deg) scale(1.04);
+    }
+
+    .custom-section__badge {
+      transition: transform var(--hover-transition-duration) var(--hover-transition-timing);
+    }
   }
 
   @media screen and (max-width: 749px) {
