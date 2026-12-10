@@ -547,6 +547,7 @@
         "slide_NjBJjj": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/ultra-1-min.jpg",
             "eyebrow": "The ritual edit",
             "heading": "Quiet luxury for every day",
             "text": "<p>Elevated formulas and tactile essentials for a slower, more intentional routine.</p>",
@@ -560,6 +561,7 @@
         "slide_6NT49h": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/Articles_PUMAUnscripted_4_1ff89a75-9055-430f-a848-aeecc84953bc.webp",
             "eyebrow": "New energy",
             "heading": "Color outside the lines",
             "text": "<p>Statement sneakers built for bright ideas, bold moves, and wherever comes next.</p>",
@@ -573,9 +575,10 @@
         "slide_4mhp9C": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/puma-shoes-ignite-sld7hbq8kbzdez2a.jpg",
             "eyebrow": "After dark",
             "heading": "Leave an unforgettable trace",
-            "text": "<p>Atmospheric fragrance with depth, warmth, and a little well-placed mystery.</p>",
+            "text": "<p>demodemodemodemodemodemodemodemodemodemodemodemodemodemodemo</p>",
             "button_label": "Explore fragrance",
             "button_link": "shopify://collections/all",
             "button_style": "primary",
