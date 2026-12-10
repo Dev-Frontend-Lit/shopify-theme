@@ -540,6 +540,68 @@
         "padding-block-start": 40,
         "padding-block-end": 40
       }
+    },
+    "custom_slider_GKQc6V": {
+      "type": "custom-slider",
+      "blocks": {
+        "slide_NjBJjj": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "The ritual edit",
+            "heading": "Quiet luxury for every day",
+            "text": "<p>Elevated formulas and tactile essentials for a slower, more intentional routine.</p>",
+            "button_label": "Shop skincare",
+            "button_link": "shopify://collections/all",
+            "button_style": "primary",
+            "content_alignment": "left",
+            "color_scheme": ""
+          }
+        },
+        "slide_6NT49h": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "New energy",
+            "heading": "Color outside the lines",
+            "text": "<p>Statement sneakers built for bright ideas, bold moves, and wherever comes next.</p>",
+            "button_label": "Discover footwear",
+            "button_link": "shopify://collections/all",
+            "button_style": "primary",
+            "content_alignment": "center",
+            "color_scheme": ""
+          }
+        },
+        "slide_4mhp9C": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "After dark",
+            "heading": "Leave an unforgettable trace",
+            "text": "<p>Atmospheric fragrance with depth, warmth, and a little well-placed mystery.</p>",
+            "button_label": "Explore fragrance",
+            "button_link": "shopify://collections/all",
+            "button_style": "primary",
+            "content_alignment": "right",
+            "color_scheme": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_NjBJjj",
+        "slide_6NT49h",
+        "slide_4mhp9C"
+      ],
+      "name": "t:names.slideshow",
+      "settings": {
+        "accessibility_label": "Featured collections",
+        "color_scheme": "",
+        "section_width": "page-width",
+        "desktop_height": 640,
+        "mobile_height": 620,
+        "overlay_opacity": 75,
+        "autoplay": true,
+        "autoplay_speed": 6,
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
     }
   },
   "order": [
@@ -547,6 +609,7 @@
     "product_list_fa6P9H",
     "custom_section_2_6mgKJG",
     "custom_section_rpeQKV",
-    "dynamic_product_8J4BRU"
+    "dynamic_product_8J4BRU",
+    "custom_slider_GKQc6V"
   ]
 }
