@@ -605,6 +605,37 @@
         "padding-block-start": 32,
         "padding-block-end": 32
       }
+    },
+    "custom_scroll_crousel_k64U8Q": {
+      "type": "custom-scroll-crousel",
+      "name": "Animated shoe slider",
+      "settings": {
+        "background_word": "SNEAKERS",
+        "badge": "New season",
+        "background": "#080a09",
+        "text_color": "#f4f6f1",
+        "accent": "#b8ff35",
+        "height": 760,
+        "autoplay": true,
+        "speed": 5,
+        "image_1": "shopify://shop_images/nike_bfd5beb0-971b-450f-b59a-d3d1b1f10bdc.png",
+        "label_1": "PUMA PERFORMANCE / 2026",
+        "heading_1": "Lightweight speed",
+        "text_1": "<p>Lightweight comfort and unmistakable street-ready style.</p>",
+        "button_1": "Shop Puma",
+        "link_1": "",
+        "image_2": "shopify://shop_images/nike_bfd5beb0-971b-450f-b59a-d3d1b1f10bdc.png",
+        "label_2": "CONTROL EVERY MOVE",
+        "heading_2": "Powerful grip",
+        "text_2": "<p>Responsive cushioning and traction engineered for confident movement.</p>",
+        "button_2": "Explore Puma",
+        "link_2": "",
+        "label_3": "EVERYDAY PERFORMANCE",
+        "heading_3": "Built to move",
+        "text_3": "<p>A versatile silhouette designed for movement from morning to night.</p>",
+        "button_3": "View collection",
+        "link_3": ""
+      }
     }
   },
   "order": [
@@ -613,6 +644,7 @@
     "custom_section_2_6mgKJG",
     "custom_section_rpeQKV",
     "dynamic_product_8J4BRU",
-    "custom_slider_GKQc6V"
+    "custom_slider_GKQc6V",
+    "custom_scroll_crousel_k64U8Q"
   ]
 }
