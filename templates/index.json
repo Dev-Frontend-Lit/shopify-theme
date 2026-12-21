@@ -498,7 +498,7 @@
             "product": "demo-3",
             "title": "Limited offer",
             "price": "$39.00",
-            "badge": "Popular",
+            "badge": "Latest",
             "badge_color_scheme": "",
             "coupon": "Use code SAVE15",
             "button_label": "Shop now",
