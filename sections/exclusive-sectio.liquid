@@ -214,7 +214,7 @@
       grid-template-columns: repeat({{ section.settings.mobile_columns }}, minmax(0, 1fr));
       gap: {{ section.settings.mobile_card_gap }}px;
     }
-    
+
     #shopify-section-{{ section.id }} .exclusive-benefits__card {
       padding: {{ section.settings.mobile_card_padding }}px;
     }
@@ -335,7 +335,7 @@
           {% if block.settings.title != blank %}
             <h3 class="exclusive-benefits__title">{{ block.settings.title | escape }}</h3>
           {% endif %}
-
+          
           {% if block.settings.description != blank %}
             <div class="exclusive-benefits__description rte">
               {{ block.settings.description }}
