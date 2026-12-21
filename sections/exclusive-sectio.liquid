@@ -1,0 +1,612 @@
+{% liquid
+  assign heading_font_bold = section.settings.heading_font | font_modify: 'weight', section.settings.heading_weight
+  assign body_font_medium = section.settings.body_font | font_modify: 'weight', '600'
+  assign has_heading = false
+  if section.settings.heading_before != blank or section.settings.heading_highlight != blank or section.settings.heading_after != blank
+    assign has_heading = true
+  endif
+%}
+
+{% style %}
+  {{ section.settings.heading_font | font_face: font_display: 'swap' }}
+  {{ heading_font_bold | font_face: font_display: 'swap' }}
+  {{ section.settings.body_font | font_face: font_display: 'swap' }}
+  {{ body_font_medium | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }} {
+    background: {{ section.settings.section_background }};
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px {{ section.settings.horizontal_padding }}px {{ section.settings.padding_bottom }}px;
+    color: {{ section.settings.heading_color }};
+    font-family: {{ section.settings.body_font.family }}, {{ section.settings.body_font.fallback_families }};
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits *,
+  #shopify-section-{{ section.id }} .exclusive-benefits *::before,
+  #shopify-section-{{ section.id }} .exclusive-benefits *::after {
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__heading {
+    margin: 0 0 {{ section.settings.heading_spacing }}px;
+    color: {{ section.settings.heading_color }};
+    font-family: {{ section.settings.heading_font.family }}, {{ section.settings.heading_font.fallback_families }};
+    font-size: {{ section.settings.heading_size }}px;
+    font-style: normal;
+    font-weight: {{ section.settings.heading_weight }};
+    letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 1000.0 }}em;
+    line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    text-align: {{ section.settings.heading_alignment }};
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__highlight {
+    display: inline-block;
+    background: {{ section.settings.heading_gradient }};
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.desktop_columns }}, minmax(0, 1fr));
+    gap: {{ section.settings.card_gap }}px;
+    align-items: stretch;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    flex-direction: column;
+    padding: {{ section.settings.card_padding }}px;
+    border: {{ section.settings.card_border_width }}px solid var(--benefit-border-color);
+    border-radius: {{ section.settings.card_radius }}px;
+    background: var(--benefit-card-background);
+    color: var(--benefit-body-color);
+    box-shadow: 0 {{ section.settings.shadow_y }}px {{ section.settings.shadow_blur }}px rgba(24, 18, 12, {{ section.settings.shadow_opacity | divided_by: 100.0 }});
+    text-align: var(--benefit-text-alignment);
+    text-decoration: none;
+    isolation: isolate;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__card::after {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: {{ section.settings.gradient_height }}px;
+    background: var(--benefit-border-gradient);
+    content: '';
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} a.exclusive-benefits__card {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  #shopify-section-{{ section.id }} a.exclusive-benefits__card:hover {
+    transform: translateY(-{{ section.settings.hover_lift }}px);
+    box-shadow: 0 {{ section.settings.shadow_y | plus: 4 }}px {{ section.settings.shadow_blur | plus: 8 }}px rgba(24, 18, 12, {{ section.settings.shadow_opacity | plus: 6 | divided_by: 100.0 }});
+  }
+
+  #shopify-section-{{ section.id }} a.exclusive-benefits__card:focus-visible {
+    outline: 2px solid {{ section.settings.focus_color }};
+    outline-offset: 3px;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__media {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: {{ section.settings.image_ratio }};
+    border-radius: {{ section.settings.image_radius }}px;
+    background: rgba(127, 127, 127, 0.12);
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__media::after {
+    position: absolute;
+    inset: 0;
+    background: var(--benefit-image-overlay);
+    content: '';
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__image,
+  #shopify-section-{{ section.id }} .exclusive-benefits__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__image {
+    object-fit: {{ section.settings.image_fit }};
+    object-position: var(--benefit-image-position);
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__placeholder {
+    background: rgba(127, 127, 127, 0.08);
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: var(--benefit-content-alignment);
+    padding-top: {{ section.settings.content_spacing }}px;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__icon {
+    display: grid;
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    margin-bottom: {{ section.settings.icon_spacing }}px;
+    place-items: center;
+    overflow: hidden;
+    border: {{ section.settings.icon_border_width }}px solid var(--benefit-icon-border);
+    border-radius: 50%;
+    background: var(--benefit-icon-background);
+    color: var(--benefit-icon-color);
+    font-size: {{ section.settings.icon_text_size }}px;
+    line-height: 1;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__icon-image {
+    display: block;
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__title {
+    margin: 0;
+    color: var(--benefit-title-color);
+    font-family: {{ section.settings.heading_font.family }}, {{ section.settings.heading_font.fallback_families }};
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: {{ section.settings.title_weight }};
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__description {
+    margin-top: {{ section.settings.description_spacing }}px;
+    color: var(--benefit-body-color);
+    font-size: {{ section.settings.body_size }}px;
+    line-height: {{ section.settings.body_line_height | divided_by: 100.0 }};
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__description > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .exclusive-benefits__description > * + * {
+    margin-top: 0.65em;
+  }
+
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .exclusive-benefits__grid {
+      grid-template-columns: repeat({{ section.settings.tablet_columns }}, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .exclusive-benefits {
+      padding: {{ section.settings.mobile_padding_top }}px {{ section.settings.mobile_horizontal_padding }}px {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    #shopify-section-{{ section.id }} .exclusive-benefits__heading {
+      margin-bottom: {{ section.settings.mobile_heading_spacing }}px;
+      font-size: {{ section.settings.mobile_heading_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .exclusive-benefits__grid {
+      grid-template-columns: repeat({{ section.settings.mobile_columns }}, minmax(0, 1fr));
+      gap: {{ section.settings.mobile_card_gap }}px;
+    }
+
+    #shopify-section-{{ section.id }} .exclusive-benefits__card {
+      padding: {{ section.settings.mobile_card_padding }}px;
+    }
+
+    #shopify-section-{{ section.id }} .exclusive-benefits__title {
+      font-size: {{ section.settings.mobile_title_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .exclusive-benefits__description {
+      font-size: {{ section.settings.mobile_body_size }}px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} a.exclusive-benefits__card {
+      transition: none;
+    }
+  }
+{% endstyle %}
+
+<section
+  class="exclusive-benefits"
+  {% if has_heading %}aria-labelledby="ExclusiveBenefitsHeading-{{ section.id }}"{% endif %}
+>
+  {% if has_heading %}
+    <{{ section.settings.heading_level }}
+      class="exclusive-benefits__heading"
+      id="ExclusiveBenefitsHeading-{{ section.id }}"
+    >
+      {% if section.settings.heading_before != blank %}{{ section.settings.heading_before | escape }}{% endif %}
+      {% if section.settings.heading_highlight != blank %}
+        <span class="exclusive-benefits__highlight">{{ section.settings.heading_highlight | escape }}</span>
+      {% endif %}
+      {% if section.settings.heading_after != blank %}{{ section.settings.heading_after | escape }}{% endif %}
+    </{{ section.settings.heading_level }}>
+  {% endif %}
+
+  <div class="exclusive-benefits__grid">
+    {% for block in section.blocks %}
+      {% liquid
+        assign card_tag = 'article'
+        if block.settings.link != blank
+          assign card_tag = 'a'
+        endif
+
+        assign card_gradient = section.settings.default_border_gradient
+        if block.settings.use_custom_gradient
+          assign card_gradient = block.settings.border_gradient
+        endif
+
+        assign image_alt = block.settings.image_alt | default: block.settings.image.alt | default: block.settings.title
+        assign content_alignment = 'flex-start'
+        if block.settings.text_alignment == 'center'
+          assign content_alignment = 'center'
+        elsif block.settings.text_alignment == 'right'
+          assign content_alignment = 'flex-end'
+        endif
+      %}
+
+      <{{ card_tag }}
+        class="exclusive-benefits__card"
+        {% if card_tag == 'a' %}
+          href="{{ block.settings.link }}"
+          {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+        {% endif %}
+        style="
+          --benefit-card-background: {{ block.settings.card_background }};
+          --benefit-title-color: {{ block.settings.title_color }};
+          --benefit-body-color: {{ block.settings.body_color }};
+          --benefit-border-color: {{ block.settings.border_color }};
+          --benefit-border-gradient: {{ card_gradient }};
+          --benefit-icon-background: {{ block.settings.icon_background }};
+          --benefit-icon-color: {{ block.settings.icon_color }};
+          --benefit-icon-border: {{ block.settings.icon_border_color }};
+          --benefit-image-overlay: {{ block.settings.image_overlay }};
+          --benefit-image-position: {{ block.settings.image_position }};
+          --benefit-text-alignment: {{ block.settings.text_alignment }};
+          --benefit-content-alignment: {{ content_alignment }};
+        "
+        {{ block.shopify_attributes }}
+      >
+        <div class="exclusive-benefits__media">
+          {% if block.settings.image != blank %}
+            {{
+              block.settings.image
+              | image_url: width: 1600
+              | image_tag:
+                class: 'exclusive-benefits__image',
+                widths: '320, 480, 640, 800, 1000, 1200, 1600',
+                sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+                loading: 'lazy',
+                alt: image_alt
+            }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'exclusive-benefits__placeholder' }}
+          {% endif %}
+        </div>
+
+        <div class="exclusive-benefits__content">
+          {% if block.settings.show_icon %}
+            <div class="exclusive-benefits__icon" aria-hidden="true">
+              {% if block.settings.icon_image != blank %}
+                {{
+                  block.settings.icon_image
+                  | image_url: width: 120
+                  | image_tag:
+                    class: 'exclusive-benefits__icon-image',
+                    widths: '40, 60, 80, 120',
+                    loading: 'lazy',
+                    alt: ''
+                }}
+              {% elsif block.settings.icon_text != blank %}
+                <span>{{ block.settings.icon_text | escape }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% if block.settings.title != blank %}
+            <h3 class="exclusive-benefits__title">{{ block.settings.title | escape }}</h3>
+          {% endif %}
+
+          {% if block.settings.description != blank %}
+            <div class="exclusive-benefits__description rte">
+              {{ block.settings.description }}
+            </div>
+          {% endif %}
+        </div>
+      </{{ card_tag }}>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Exclusive benefits",
+  "tag": "section",
+  "class": "section-exclusive-benefits",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Heading content" },
+    { "type": "text", "id": "heading_before", "label": "Text before highlight", "default": "Your Exclusive" },
+    { "type": "text", "id": "heading_highlight", "label": "Highlighted text", "default": "Black Friday" },
+    { "type": "text", "id": "heading_after", "label": "Text after highlight", "default": "Benefits" },
+    {
+      "type": "select",
+      "id": "heading_level",
+      "label": "Heading level",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+
+    { "type": "header", "content": "Heading style" },
+    { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "playfair_display_n7" },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    { "type": "range", "id": "heading_size", "min": 24, "max": 72, "step": 2, "unit": "px", "label": "Desktop heading size", "default": 40 },
+    { "type": "range", "id": "mobile_heading_size", "min": 20, "max": 48, "step": 2, "unit": "px", "label": "Mobile heading size", "default": 30 },
+    { "type": "range", "id": "heading_line_height", "min": 90, "max": 150, "step": 5, "unit": "%", "label": "Heading line height", "default": 115 },
+    { "type": "range", "id": "heading_letter_spacing", "min": -60, "max": 60, "step": 5, "unit": "‰", "label": "Heading letter spacing", "default": -20 },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#26221f" },
+    { "type": "color_background", "id": "heading_gradient", "label": "Highlighted text gradient", "default": "linear-gradient(90deg, rgba(247, 0, 112, 1) 0%, rgba(255, 132, 45, 1) 100%)" },
+    { "type": "range", "id": "heading_spacing", "min": 12, "max": 80, "step": 2, "unit": "px", "label": "Desktop space below heading", "default": 32 },
+    { "type": "range", "id": "mobile_heading_spacing", "min": 12, "max": 56, "step": 2, "unit": "px", "label": "Mobile space below heading", "default": 24 },
+
+    { "type": "header", "content": "Section layout" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "color", "id": "section_background", "label": "Section background", "default": "#f6f1eb" },
+    { "type": "range", "id": "max_width", "min": 720, "max": 1600, "step": 20, "unit": "px", "label": "Content maximum width", "default": 1080 },
+    { "type": "range", "id": "horizontal_padding", "min": 12, "max": 80, "step": 2, "unit": "px", "label": "Desktop side padding", "default": 24 },
+    { "type": "range", "id": "mobile_horizontal_padding", "min": 12, "max": 40, "step": 2, "unit": "px", "label": "Mobile side padding", "default": 16 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Desktop top padding", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Desktop bottom padding", "default": 56 },
+    { "type": "range", "id": "mobile_padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile top padding", "default": 40 },
+    { "type": "range", "id": "mobile_padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Mobile bottom padding", "default": 40 },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "tablet_columns",
+      "label": "Tablet columns",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "1"
+    },
+    { "type": "range", "id": "card_gap", "min": 8, "max": 48, "step": 2, "unit": "px", "label": "Desktop card gap", "default": 18 },
+    { "type": "range", "id": "mobile_card_gap", "min": 8, "max": 32, "step": 2, "unit": "px", "label": "Mobile card gap", "default": 16 },
+
+    { "type": "header", "content": "Card layout" },
+    { "type": "range", "id": "card_padding", "min": 8, "max": 40, "step": 2, "unit": "px", "label": "Desktop card padding", "default": 16 },
+    { "type": "range", "id": "mobile_card_padding", "min": 8, "max": 32, "step": 2, "unit": "px", "label": "Mobile card padding", "default": 14 },
+    { "type": "range", "id": "card_radius", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Card corner radius", "default": 14 },
+    { "type": "range", "id": "card_border_width", "min": 0, "max": 4, "step": 1, "unit": "px", "label": "Card border width", "default": 0 },
+    { "type": "range", "id": "gradient_height", "min": 0, "max": 8, "step": 1, "unit": "px", "label": "Bottom gradient thickness", "default": 2 },
+    { "type": "color_background", "id": "default_border_gradient", "label": "Default bottom gradient", "default": "linear-gradient(90deg, rgba(247, 0, 112, 1) 0%, rgba(255, 153, 0, 1) 100%)" },
+    { "type": "range", "id": "hover_lift", "min": 0, "max": 12, "step": 1, "unit": "px", "label": "Linked card hover lift", "default": 3 },
+    { "type": "color", "id": "focus_color", "label": "Keyboard focus color", "default": "#f70070" },
+
+    { "type": "header", "content": "Images" },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "16 / 9", "label": "Landscape 16:9" },
+        { "value": "3 / 2", "label": "Landscape 3:2" },
+        { "value": "4 / 3", "label": "Landscape 4:3" },
+        { "value": "1 / 1", "label": "Square" }
+      ],
+      "default": "16 / 9"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "cover", "label": "Cover" },
+        { "value": "contain", "label": "Contain" }
+      ],
+      "default": "cover"
+    },
+    { "type": "range", "id": "image_radius", "min": 0, "max": 32, "step": 2, "unit": "px", "label": "Image corner radius", "default": 12 },
+
+    { "type": "header", "content": "Typography and spacing" },
+    { "type": "range", "id": "content_spacing", "min": 8, "max": 36, "step": 2, "unit": "px", "label": "Space above card content", "default": 14 },
+    { "type": "range", "id": "title_size", "min": 16, "max": 34, "step": 1, "unit": "px", "label": "Desktop title size", "default": 22 },
+    { "type": "range", "id": "mobile_title_size", "min": 15, "max": 28, "step": 1, "unit": "px", "label": "Mobile title size", "default": 20 },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    { "type": "range", "id": "body_size", "min": 12, "max": 22, "step": 1, "unit": "px", "label": "Desktop body size", "default": 15 },
+    { "type": "range", "id": "mobile_body_size", "min": 12, "max": 20, "step": 1, "unit": "px", "label": "Mobile body size", "default": 14 },
+    { "type": "range", "id": "body_line_height", "min": 120, "max": 200, "step": 5, "unit": "%", "label": "Body line height", "default": 145 },
+    { "type": "range", "id": "description_spacing", "min": 2, "max": 24, "step": 1, "unit": "px", "label": "Space above description", "default": 8 },
+
+    { "type": "header", "content": "Icon badges" },
+    { "type": "range", "id": "icon_size", "min": 24, "max": 64, "step": 2, "unit": "px", "label": "Icon badge size", "default": 32 },
+    { "type": "range", "id": "icon_text_size", "min": 12, "max": 36, "step": 1, "unit": "px", "label": "Icon text size", "default": 18 },
+    { "type": "range", "id": "icon_spacing", "min": 4, "max": 24, "step": 1, "unit": "px", "label": "Space below icon", "default": 10 },
+    { "type": "range", "id": "icon_border_width", "min": 0, "max": 4, "step": 1, "unit": "px", "label": "Icon border width", "default": 1 },
+
+    { "type": "header", "content": "Shadow" },
+    { "type": "range", "id": "shadow_opacity", "min": 0, "max": 30, "step": 1, "unit": "%", "label": "Shadow opacity", "default": 4 },
+    { "type": "range", "id": "shadow_y", "min": 0, "max": 30, "step": 1, "unit": "px", "label": "Shadow vertical offset", "default": 8 },
+    { "type": "range", "id": "shadow_blur", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Shadow blur", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit card",
+      "settings": [
+        { "type": "header", "content": "Image" },
+        { "type": "image_picker", "id": "image", "label": "Card image" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Image focal position",
+          "options": [
+            { "value": "center center", "label": "Center" },
+            { "value": "center top", "label": "Top" },
+            { "value": "center bottom", "label": "Bottom" },
+            { "value": "left center", "label": "Left" },
+            { "value": "right center", "label": "Right" }
+          ],
+          "default": "center center"
+        },
+        { "type": "color_background", "id": "image_overlay", "label": "Image overlay", "default": "linear-gradient(180deg, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0) 100%)" },
+
+        { "type": "header", "content": "Icon" },
+        { "type": "checkbox", "id": "show_icon", "label": "Show icon badge", "default": true },
+        { "type": "image_picker", "id": "icon_image", "label": "Icon image" },
+        { "type": "text", "id": "icon_text", "label": "Icon text or emoji", "default": "⚡" },
+        { "type": "color", "id": "icon_background", "label": "Icon background", "default": "#ffffff" },
+        { "type": "color", "id": "icon_color", "label": "Icon color", "default": "#d65b00" },
+        { "type": "color", "id": "icon_border_color", "label": "Icon border color", "default": "#ead9c9" },
+
+        { "type": "header", "content": "Content" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Benefit title" },
+        { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Add a short explanation of this exclusive benefit.</p>" },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Text alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        { "type": "url", "id": "link", "label": "Optional card link" },
+        { "type": "checkbox", "id": "open_new_tab", "label": "Open link in a new tab", "default": false },
+
+        { "type": "header", "content": "Card colors" },
+        { "type": "color_background", "id": "card_background", "label": "Card background", "default": "#ffffff" },
+        { "type": "color", "id": "title_color", "label": "Title color", "default": "#25211e" },
+        { "type": "color", "id": "body_color", "label": "Body color", "default": "#3f3b37" },
+        { "type": "color", "id": "border_color", "label": "Card border color", "default": "#eee5dd" },
+        { "type": "checkbox", "id": "use_custom_gradient", "label": "Use a custom bottom gradient", "default": false },
+        { "type": "color_background", "id": "border_gradient", "label": "Custom bottom gradient", "default": "linear-gradient(90deg, rgba(247, 0, 112, 1) 0%, rgba(255, 153, 0, 1) 100%)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Exclusive benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Early Access Deals",
+            "description": "<p>VIPs shop first. Get access to up to <strong>35% off</strong> before the public sale goes live.</p>",
+            "icon_text": "⚡"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Mystery Product Drop",
+            "description": "<p>We're launching something brand new this Black Friday. VIPs get first look and a chance to score it free.</p>",
+            "icon_text": "🎁",
+            "card_background": "#050505",
+            "title_color": "#ffffff",
+            "body_color": "#ffffff",
+            "border_color": "#050505"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "VIP-Only Offers",
+            "description": "<p>Exclusive bundles, free gifts, and stacked discounts only available to the list.</p>",
+            "icon_text": "♕"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
